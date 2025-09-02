@@ -26,6 +26,21 @@ app.post("/request", async (req, res) => {
   });
   res.send(newUser);
 });
+app.get("/get-data", async (req, res) => {
+  const users = await userModel.find();
+  res.send(users);
+});
+app.get("/change-data", async (req, res) => {
+  const user = await userModel.findOneAndUpdate(
+    { username: "faisal" },
+    { email: "hellome@me.com" }
+  );
+  res.send(user);
+});
+app.get("/delete-data", async (req, res) => {
+  const user = await userModel.findOneAndDelete({ username: "hello" });
+  res.send(user);
+});
 
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
